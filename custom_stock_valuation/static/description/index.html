@@ -1,461 +1,147 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  </head>
-  <body
-    style="
-      font-family:
-        -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto,
-        sans-serif;
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 20px;
-      color: #333;
-      line-height: 1.6;
-    "
-  >
-    <h1
-      style="
-        color: #2e7d32;
-        border-bottom: 3px solid #4caf50;
-        padding-bottom: 10px;
-      "
-    >
-      Automated Stock Valuation Engine
-    </h1>
-
-    <p>
-      <strong>Odoo 19 Community Edition</strong> &mdash; Full perpetual
-      inventory accounting without Enterprise license.
-    </p>
-
-    <p>
-      Automatically generates all stock valuation journal entries for purchases,
-      sales, manufacturing, inventory adjustments, and landed costs. Replaces
-      the valuation entries normally only available in the Enterprise edition.
-    </p>
-
-    <hr style="border: 1px solid #e0e0e0; margin: 24px 0" />
-
-    <h2 style="color: #2e7d32">Video Demo</h2>
-
-    <div style="position: relative; padding-bottom: 56.25%; height: 0; margin-bottom: 12px;">
-      <iframe
-        src="https://www.youtube.com/watch?v=XohD6VEksXQ"
-        title="Automated Stock Valuation Engine Demo"
-        frameborder="0"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowfullscreen
-        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 8px;"
-      ></iframe>
+<section class="container-fluid p-0" style="background-color:#1D3A8F;color:#ffffff;">
+  <div class="container py-5 px-4">
+    <div class="row align-items-center">
+      <div class="col-lg-6 mb-5 mb-lg-0">
+        <h1 class="fw-bold mb-3" style="color:#ffffff;font-size:44px;line-height:1.08;letter-spacing:-1px;">The goods move. The journal entry is already posted.</h1>
+        <p class="mb-4" style="color:#DCE4FF;font-size:18px;line-height:1.6;max-width:32em;">Automated Stock Valuation Engine adds perpetual inventory accounting with interim accounts to Odoo 19: receipts, deliveries, manufacturing, counts, scrap and landed costs.</p>
+        <a class="btn btn-lg fw-bold" href="https://www.youtube.com/watch?v=XohD6VEksXQ" target="_blank" rel="noopener" style="background-color:#FFE37A;color:#14286A;border-radius:4px;">Watch the demo on YouTube</a>
+      </div>
+      <div class="col-lg-6">
+        <div class="p-4" style="background-color:#ffffff;color:#14286A;">
+          <div class="d-flex justify-content-between"><strong style="font-size:18px;">Goods receipt</strong><span>WH/IN/00001</span></div>
+          <div class="d-flex justify-content-between pt-2 mt-3" style="border-top:2px solid #1D3A8F;"><span>Oak Desk Top</span><span>20 units at 150</span></div>
+        </div>
+        <div class="p-4" style="background-color:#FFE37A;color:#14286A;margin-left:28px;margin-right:-8px;">
+          <div class="d-flex justify-content-between"><strong style="font-size:18px;">Journal entry</strong><span>GR/WH/IN/00001/1</span></div>
+          <div class="d-flex justify-content-between py-2 mt-3" style="border-top:2px solid #1D3A8F;"><span>Stock Valuation</span><span>Debit 3,000</span></div>
+          <div class="d-flex justify-content-between pt-2" style="border-top:1px solid #1D3A8F;"><span>Stock Input (GR/IR)</span><span>Credit 3,000</span></div>
+        </div>
+      </div>
     </div>
-    <a
-      href="https://www.youtube.com/watch?v=XohD6VEksXQ"
-      target="_blank"
-      style="
-        display: inline-block;
-        margin-bottom: 24px;
-        padding: 12px 24px;
-        background: #ff0000;
-        color: white;
-        font-weight: bold;
-        font-size: 15px;
-        text-decoration: none;
-        border-radius: 6px;
-      "
-    >&#9654; Watch on YouTube</a>
+  </div>
+</section>
 
-    <hr style="border: 1px solid #e0e0e0; margin: 24px 0" />
-
-    <h2 style="color: #2e7d32">Features</h2>
-
-    <ul>
-      <li>
-        <strong>Purchase Receipt</strong> &mdash; DR Stock Valuation / CR Stock
-        Input (GR/IR)
-      </li>
-      <li><strong>Vendor Bill</strong> &mdash; GR/IR clearing bridge entry</li>
-      <li>
-        <strong>Sale Delivery</strong> &mdash; DR Stock Output / CR Stock
-        Valuation
-      </li>
-      <li>
-        <strong>Customer Invoice</strong> &mdash; COGS recognition (DR COGS / CR
-        Stock Output)
-      </li>
-      <li>
-        <strong>Manufacturing</strong> &mdash; Raw material consumption (WIP) +
-        finished goods receipt
-      </li>
-      <li>
-        <strong>Inventory Adjustments</strong> &mdash; Loss/gain entries with
-        correct directional posting
-      </li>
-      <li>
-        <strong>Landed Costs</strong> &mdash; Capitalisation into stock
-        valuation asset
-      </li>
-      <li>
-        <strong>Purchase/Sale Returns</strong> &mdash; Automatic reversal
-        entries
-      </li>
-      <li>
-        <strong>Multi-currency</strong> &mdash; PO currency conversion to
-        company currency
-      </li>
-    </ul>
-
-    <hr style="border: 1px solid #e0e0e0; margin: 24px 0" />
-
-    <h2 style="color: #2e7d32">Accounting Flows</h2>
-
-    <table style="width: 100%; border-collapse: collapse; margin: 16px 0">
+<section class="container py-5 px-4" style="color:#1F2A44;">
+  <h2 class="fw-bold mb-3" style="color:#14286A;">When does the stock reach your ledger?</h2>
+  <p class="mb-4" style="max-width:44em;line-height:1.7;">Odoo 19 values inventory at closing or at invoicing. If you need to see goods received but not billed, or delivered but not invoiced, on their own accounts, you need an entry when the goods move.</p>
+  <div class="table-responsive">
+    <table class="table align-middle mb-0" style="color:#1F2A44;">
       <thead>
-        <tr style="background: #2e7d32; color: white">
-          <th
-            style="padding: 10px; text-align: left; border: 1px solid #1b5e20"
-          >
-            Operation
-          </th>
-          <th
-            style="padding: 10px; text-align: left; border: 1px solid #1b5e20"
-          >
-            DR
-          </th>
-          <th
-            style="padding: 10px; text-align: left; border: 1px solid #1b5e20"
-          >
-            CR
-          </th>
-          <th
-            style="padding: 10px; text-align: left; border: 1px solid #1b5e20"
-          >
-            Trigger
-          </th>
+        <tr>
+          <th scope="col">Event</th>
+          <th scope="col">Odoo, periodic</th>
+          <th scope="col">Odoo, perpetual</th>
+          <th scope="col" style="background-color:#FFE37A;color:#14286A;">With this module</th>
         </tr>
       </thead>
       <tbody>
-        <tr>
-          <td style="padding: 8px; border: 1px solid #ddd">Purchase Receipt</td>
-          <td style="padding: 8px; border: 1px solid #ddd">Stock Valuation</td>
-          <td style="padding: 8px; border: 1px solid #ddd">
-            Stock Input / GR-IR
-          </td>
-          <td style="padding: 8px; border: 1px solid #ddd">
-            Receipt validation
-          </td>
-        </tr>
-        <tr style="background: #f9f9f9">
-          <td style="padding: 8px; border: 1px solid #ddd">Vendor Bill</td>
-          <td style="padding: 8px; border: 1px solid #ddd">
-            Stock Input / GR-IR
-          </td>
-          <td style="padding: 8px; border: 1px solid #ddd">Purchase Expense</td>
-          <td style="padding: 8px; border: 1px solid #ddd">Bill posting</td>
-        </tr>
-        <tr>
-          <td style="padding: 8px; border: 1px solid #ddd">Sale Delivery</td>
-          <td style="padding: 8px; border: 1px solid #ddd">Stock Output</td>
-          <td style="padding: 8px; border: 1px solid #ddd">Stock Valuation</td>
-          <td style="padding: 8px; border: 1px solid #ddd">
-            Delivery validation
-          </td>
-        </tr>
-        <tr style="background: #f9f9f9">
-          <td style="padding: 8px; border: 1px solid #ddd">Customer Invoice</td>
-          <td style="padding: 8px; border: 1px solid #ddd">COGS</td>
-          <td style="padding: 8px; border: 1px solid #ddd">Stock Output</td>
-          <td style="padding: 8px; border: 1px solid #ddd">Invoice posting</td>
-        </tr>
-        <tr>
-          <td style="padding: 8px; border: 1px solid #ddd">MFG Raw Material</td>
-          <td style="padding: 8px; border: 1px solid #ddd">Production / WIP</td>
-          <td style="padding: 8px; border: 1px solid #ddd">Stock Valuation</td>
-          <td style="padding: 8px; border: 1px solid #ddd">Consumption</td>
-        </tr>
-        <tr style="background: #f9f9f9">
-          <td style="padding: 8px; border: 1px solid #ddd">
-            MFG Finished Goods
-          </td>
-          <td style="padding: 8px; border: 1px solid #ddd">Stock Valuation</td>
-          <td style="padding: 8px; border: 1px solid #ddd">Production / WIP</td>
-          <td style="padding: 8px; border: 1px solid #ddd">
-            Finished goods receipt
-          </td>
-        </tr>
-        <tr>
-          <td style="padding: 8px; border: 1px solid #ddd">Inventory Loss</td>
-          <td style="padding: 8px; border: 1px solid #ddd">Inventory Loss</td>
-          <td style="padding: 8px; border: 1px solid #ddd">Stock Valuation</td>
-          <td style="padding: 8px; border: 1px solid #ddd">Adjustment/Scrap</td>
-        </tr>
-        <tr style="background: #f9f9f9">
-          <td style="padding: 8px; border: 1px solid #ddd">Inventory Gain</td>
-          <td style="padding: 8px; border: 1px solid #ddd">Stock Valuation</td>
-          <td style="padding: 8px; border: 1px solid #ddd">Inventory Loss</td>
-          <td style="padding: 8px; border: 1px solid #ddd">Adjustment</td>
-        </tr>
-        <tr>
-          <td style="padding: 8px; border: 1px solid #ddd">Landed Costs</td>
-          <td style="padding: 8px; border: 1px solid #ddd">Stock Valuation</td>
-          <td style="padding: 8px; border: 1px solid #ddd">LC Clearing</td>
-          <td style="padding: 8px; border: 1px solid #ddd">LC validation</td>
-        </tr>
+        <tr><th scope="row">Goods received</th><td>At closing</td><td>At vendor bill</td><td style="background-color:#FFF6CF;">At receipt</td></tr>
+        <tr><th scope="row">Goods delivered</th><td>At closing</td><td>At customer invoice</td><td style="background-color:#FFF6CF;">At delivery</td></tr>
+        <tr><th scope="row">Received, not billed</th><td>Manual accrual entry</td><td>Manual accrual entry</td><td style="background-color:#FFF6CF;">Stock Input (GR/IR)</td></tr>
+        <tr><th scope="row">Delivered, not invoiced</th><td>Manual accrual entry</td><td>Manual accrual entry</td><td style="background-color:#FFF6CF;">Stock Output (Interim)</td></tr>
       </tbody>
     </table>
+  </div>
+</section>
 
-    <hr style="border: 1px solid #e0e0e0; margin: 24px 0" />
+<section class="container-fluid py-5 px-0" style="background-color:#EEF2FF;color:#1F2A44;">
+  <div class="container px-4">
+    <h2 class="fw-bold mb-3" style="color:#14286A;">One purchase, one production, one sale</h2>
+    <p class="mb-4" style="max-width:44em;line-height:1.7;">Read from the bottom up: 20 desk tops received and billed, freight added, 5 desks produced, 3 sold and invoiced, 1 desk top scrapped. Nobody typed a journal entry.</p>
+    <img class="img-fluid w-100" src="screenshots/journal_entries.png" alt="Journal items posted by the module: receipt, bill clearing, landed cost, manufacturing, delivery, cost of goods sold and scrap" style="border:1px solid #1D3A8F;">
+  </div>
+</section>
 
-    <h2 style="color: #2e7d32">Configuration</h2>
+<section class="container py-5 px-4" style="color:#1F2A44;">
+  <h2 class="fw-bold mb-4" style="color:#14286A;">Every entry it posts</h2>
+  <div class="table-responsive">
+    <table class="table mb-0" style="color:#1F2A44;">
+      <thead>
+        <tr><th scope="col">When you validate</th><th scope="col">Debit</th><th scope="col">Credit</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Purchase receipt</th><td>Stock Valuation</td><td>Stock Input (GR/IR)</td></tr>
+        <tr><th scope="row">Vendor bill</th><td>Stock Input (GR/IR)</td><td>Account used on the bill line</td></tr>
+        <tr><th scope="row">Delivery</th><td>Stock Output (Interim)</td><td>Stock Valuation</td></tr>
+        <tr><th scope="row">Customer invoice</th><td>Cost of Goods Sold</td><td>Stock Output (Interim)</td></tr>
+        <tr><th scope="row">Component consumption</th><td>Production / WIP</td><td>Stock Valuation</td></tr>
+        <tr><th scope="row">Finished goods</th><td>Stock Valuation</td><td>Production / WIP</td></tr>
+        <tr><th scope="row">Scrap, or count below stock</th><td>Inventory Loss</td><td>Stock Valuation</td></tr>
+        <tr><th scope="row">Count above stock</th><td>Stock Valuation</td><td>Inventory Loss</td></tr>
+        <tr><th scope="row">Landed cost</th><td>Stock Valuation</td><td>Account of the cost line</td></tr>
+        <tr><th scope="row">Dropshipping</th><td>Stock Output (Interim)</td><td>Stock Input (GR/IR)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="mt-3 mb-0">Returns and credit notes post the opposite entry.</p>
+</section>
 
-    <div
-      style="
-        background: #fff3e0;
-        border-left: 4px solid #ff9800;
-        padding: 12px 16px;
-        margin: 16px 0;
-      "
-    >
-      <strong>&#9888; Important:</strong> Set your product category&#39;s
-      <strong>Costing Method</strong> to <strong>Periodic</strong> (not
-      Perpetual/Automated) to prevent the standard Odoo engine from interfering
-      with this module&#39;s journal entries. The module handles all valuation
-      posting itself.
+<section class="container-fluid py-5 px-0" style="background-color:#1D3A8F;color:#ffffff;">
+  <div class="container px-4">
+    <h2 class="fw-bold mb-4" style="color:#ffffff;">The cases that usually leave a balance behind</h2>
+    <div class="row">
+      <div class="col-md-6">
+        <p style="line-height:1.7;"><strong style="color:#FFE37A;">The bill price differs from the order.</strong> The difference goes to stock for the units you still hold, and to cost of goods sold for the units already gone.</p>
+        <p style="line-height:1.7;"><strong style="color:#FFE37A;">You invoice before you deliver.</strong> The cost is aligned with the real cost as soon as the delivery is validated.</p>
+        <p style="line-height:1.7;"><strong style="color:#FFE37A;">You deliver and invoice in parts.</strong> FIFO layers at different costs still bring Stock Output back to zero.</p>
+      </div>
+      <div class="col-md-6">
+        <p style="line-height:1.7;"><strong style="color:#FFE37A;">You buy in dozens and in euros.</strong> Units of measure, discounts and exchange rates are the ones Odoo uses to value the move.</p>
+        <p style="line-height:1.7;"><strong style="color:#FFE37A;">You reset an invoice to draft.</strong> Its valuation entries are reversed, then posted again with the new amounts.</p>
+        <p style="line-height:1.7;"><strong style="color:#FFE37A;">A warehouse user validates the picking.</strong> The entry is posted without giving that user access to accounting.</p>
+      </div>
     </div>
+  </div>
+</section>
 
-    <h3 style="color: #388e3c">Step-by-step</h3>
+<section class="container py-5 px-4" style="color:#1F2A44;">
+  <h2 class="fw-bold mb-4" style="color:#14286A;">Set it up in four steps</h2>
+  <div class="row">
+    <div class="col-lg-5 mb-4 mb-lg-0">
+      <ol class="ps-3" style="line-height:1.7;">
+        <li class="mb-3">Install the module. It reuses the stock and expense accounts of your chart and creates the missing ones. It never replaces an account you have already set.</li>
+        <li class="mb-3">Check the accounts in Invoicing, Configuration, Settings, Automated Stock Valuation.</li>
+        <li class="mb-3">On each product category, set Inventory Valuation to <strong>Periodic (at closing)</strong>. Categories set to Perpetual stay with standard Odoo.</li>
+        <li class="mb-0">If you already have stock, post Odoo's inventory closing entry once, so the ledger starts from the right value.</li>
+      </ol>
+    </div>
+    <div class="col-lg-7">
+      <img class="img-fluid w-100 mb-4" src="screenshots/settings.png" alt="Company accounts in the Invoicing settings" style="border:1px solid #1D3A8F;">
+      <img class="img-fluid w-100" src="screenshots/product_category.png" alt="Specific accounts on a product category" style="border:1px solid #1D3A8F;">
+    </div>
+  </div>
+</section>
 
-    <ol>
-      <li>
-        <strong>Install</strong> the module (dependencies: stock, account,
-        purchase, sale_management, mrp, stock_landed_costs)
-      </li>
-      <li>
-        <strong>Post-install hook</strong> automatically creates 6 accounts with
-        default codes (adjustable in <code>hooks.py</code>):
-      </li>
-    </ol>
+<section class="container-fluid py-5 px-0" style="background-color:#FFF6CF;color:#1F2A44;">
+  <div class="container px-4">
+    <h2 class="fw-bold mb-4" style="color:#14286A;">Before you install</h2>
+    <div class="row">
+      <div class="col-md-6">
+        <ul class="ps-3" style="line-height:1.7;">
+          <li class="mb-2">It works with standard price, average cost and FIFO, on storable products (Track Inventory enabled).</li>
+          <li class="mb-2">Standard price: the purchase price variance stays in the expense account of the bill.</li>
+          <li class="mb-2">Each company has its own accounts and its own on/off switch.</li>
+        </ul>
+      </div>
+      <div class="col-md-6">
+        <ul class="ps-3" style="line-height:1.7;">
+          <li class="mb-2">Work center costs are part of the finished goods value, but the labour expense is not posted: the difference stays in the WIP account until you reclassify it.</li>
+          <li class="mb-2">A manual change of a product cost is posted by Odoo's inventory closing entry.</li>
+          <li class="mb-2">Point of Sale is not covered.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <table style="width: 100%; border-collapse: collapse; margin: 16px 0">
-      <thead>
-        <tr style="background: #2e7d32; color: white">
-          <th
-            style="padding: 10px; text-align: left; border: 1px solid #1b5e20"
-          >
-            Account
-          </th>
-          <th
-            style="padding: 10px; text-align: left; border: 1px solid #1b5e20"
-          >
-            Default Code
-          </th>
-          <th
-            style="padding: 10px; text-align: left; border: 1px solid #1b5e20"
-          >
-            Type
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td style="padding: 8px; border: 1px solid #ddd">Stock Valuation</td>
-          <td style="padding: 8px; border: 1px solid #ddd">151000</td>
-          <td style="padding: 8px; border: 1px solid #ddd">Asset (Current)</td>
-        </tr>
-        <tr style="background: #f9f9f9">
-          <td style="padding: 8px; border: 1px solid #ddd">
-            Stock Input (GRNI)
-          </td>
-          <td style="padding: 8px; border: 1px solid #ddd">251000</td>
-          <td style="padding: 8px; border: 1px solid #ddd">
-            Liability (Current)
-          </td>
-        </tr>
-        <tr>
-          <td style="padding: 8px; border: 1px solid #ddd">
-            Stock Output (Interim)
-          </td>
-          <td style="padding: 8px; border: 1px solid #ddd">152000</td>
-          <td style="padding: 8px; border: 1px solid #ddd">Asset (Current)</td>
-        </tr>
-        <tr style="background: #f9f9f9">
-          <td style="padding: 8px; border: 1px solid #ddd">
-            Cost of Goods Sold
-          </td>
-          <td style="padding: 8px; border: 1px solid #ddd">600000</td>
-          <td style="padding: 8px; border: 1px solid #ddd">Expense</td>
-        </tr>
-        <tr>
-          <td style="padding: 8px; border: 1px solid #ddd">Production / WIP</td>
-          <td style="padding: 8px; border: 1px solid #ddd">153000</td>
-          <td style="padding: 8px; border: 1px solid #ddd">Asset (Current)</td>
-        </tr>
-        <tr style="background: #f9f9f9">
-          <td style="padding: 8px; border: 1px solid #ddd">Inventory Loss</td>
-          <td style="padding: 8px; border: 1px solid #ddd">620000</td>
-          <td style="padding: 8px; border: 1px solid #ddd">Expense</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <ol start="3">
-      <li>
-        <strong>Verify accounts</strong> in
-        <em>Accounting &rarr; Settings &rarr; Automated Stock Valuation</em>
-      </li>
-      <li>
-        <strong>Set per-category overrides</strong> (optional) in
-        <em>Inventory &rarr; Configuration &rarr; Product Categories</em>
-      </li>
-      <li>
-        <strong>Set costing method to Periodic</strong> on each product category
-      </li>
-      <li>
-        <strong>Done!</strong> Entries generate automatically on stock moves,
-        vendor bills, customer invoices, and landed cost validation
-      </li>
-    </ol>
-
-    <hr style="border: 1px solid #e0e0e0; margin: 24px 0" />
-
-    <h2 style="color: #2e7d32">Idempotency &amp; Duplicate Protection</h2>
-
-    <p>
-      Every generated journal entry uses a structured <code>ref</code> to
-      prevent duplicates:
-    </p>
-
-    <table style="width: 100%; border-collapse: collapse; margin: 16px 0">
-      <thead>
-        <tr style="background: #2e7d32; color: white">
-          <th
-            style="padding: 10px; text-align: left; border: 1px solid #1b5e20"
-          >
-            Operation
-          </th>
-          <th
-            style="padding: 10px; text-align: left; border: 1px solid #1b5e20"
-          >
-            Ref Pattern
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td style="padding: 8px; border: 1px solid #ddd">Purchase Receipt</td>
-          <td
-            style="padding: 8px; border: 1px solid #ddd; font-family: monospace"
-          >
-            GR/&lt;picking_name&gt;
-          </td>
-        </tr>
-        <tr style="background: #f9f9f9">
-          <td style="padding: 8px; border: 1px solid #ddd">Sale Delivery</td>
-          <td
-            style="padding: 8px; border: 1px solid #ddd; font-family: monospace"
-          >
-            DO/&lt;picking_name&gt;
-          </td>
-        </tr>
-        <tr>
-          <td style="padding: 8px; border: 1px solid #ddd">MFG Consumption</td>
-          <td
-            style="padding: 8px; border: 1px solid #ddd; font-family: monospace"
-          >
-            MFG-IN/&lt;picking_name&gt;
-          </td>
-        </tr>
-        <tr style="background: #f9f9f9">
-          <td style="padding: 8px; border: 1px solid #ddd">
-            MFG Finished Goods
-          </td>
-          <td
-            style="padding: 8px; border: 1px solid #ddd; font-family: monospace"
-          >
-            MFG-OUT/&lt;picking_name&gt;
-          </td>
-        </tr>
-        <tr>
-          <td style="padding: 8px; border: 1px solid #ddd">
-            Inventory Adjustment
-          </td>
-          <td
-            style="padding: 8px; border: 1px solid #ddd; font-family: monospace"
-          >
-            INV-ADJ/&lt;picking_name&gt;
-          </td>
-        </tr>
-        <tr style="background: #f9f9f9">
-          <td style="padding: 8px; border: 1px solid #ddd">GR/IR Clearing</td>
-          <td
-            style="padding: 8px; border: 1px solid #ddd; font-family: monospace"
-          >
-            GRIR/CLR/&lt;bill_name&gt;/L&lt;line_id&gt;
-          </td>
-        </tr>
-        <tr>
-          <td style="padding: 8px; border: 1px solid #ddd">COGS</td>
-          <td
-            style="padding: 8px; border: 1px solid #ddd; font-family: monospace"
-          >
-            COGS/&lt;invoice_name&gt;/L&lt;line_id&gt;
-          </td>
-        </tr>
-        <tr style="background: #f9f9f9">
-          <td style="padding: 8px; border: 1px solid #ddd">Landed Cost</td>
-          <td
-            style="padding: 8px; border: 1px solid #ddd; font-family: monospace"
-          >
-            LC/&lt;lc_name&gt;/L&lt;line_id&gt;
-          </td>
-        </tr>
-      </tbody>
-    </table>
-
-    <hr style="border: 1px solid #e0e0e0; margin: 24px 0" />
-
-    <h2 style="color: #2e7d32">Dependencies</h2>
-
-    <ul>
-      <li><code>stock</code> &mdash; Inventory</li>
-      <li><code>account</code> &mdash; Accounting</li>
-      <li><code>purchase</code> &mdash; Purchase management</li>
-      <li><code>sale_management</code> &mdash; Sales management</li>
-      <li><code>mrp</code> &mdash; Manufacturing</li>
-      <li><code>stock_landed_costs</code> &mdash; Landed costs</li>
-    </ul>
-
-    <hr style="border: 1px solid #e0e0e0; margin: 24px 0" />
-
-    <h2 style="color: #2e7d32">Compatibility</h2>
-
-    <p>
-      <strong>Odoo 19 Community Edition</strong> only. Not needed for Enterprise
-      (built-in).
-    </p>
-
-    <ul>
-      <li>
-        <code>account.account.company_ids</code> is Many2many (not
-        <code>company_id</code>)
-      </li>
-      <li>
-        <code>stock.move.quantity</code> replaces <code>quantity_done</code>
-      </li>
-      <li>
-        <code>product.template.type == 'consu'</code> means storable (was
-        <code>'product'</code> pre-Odoo 16)
-      </li>
-      <li><code>post_init_hook</code> receives <code>env</code> directly</li>
-    </ul>
-
-    <hr style="border: 1px solid #e0e0e0; margin: 24px 0" />
-
-    <p style="color: #666; font-size: 13px">
-      License: LGPL-3<br />
-      Author: Abdelrahman Ashraf
-    </p>
-  </body>
-</html>
+<section class="container py-5 px-4" style="color:#1F2A44;">
+  <h2 class="fw-bold mb-3" style="color:#14286A;">New in version 19.0.3.0.0</h2>
+  <ul class="ps-3" style="line-height:1.7;max-width:46em;">
+    <li>Fixed the error that stopped the installation.</li>
+    <li>Inventory counts, scrap and manufacturing now post their entries.</li>
+    <li>Fixed foreign currency receipts and bills, FIFO and average costs, and units of measure.</li>
+    <li>New accounts no longer take over existing ones, such as Tax Received, that use the same code.</li>
+    <li>Added bill price differences, dropshipping, kits, reset to draft and per-company category accounts.</li>
+  </ul>
+  <p class="mt-3 mb-0" style="max-width:46em;line-height:1.7;">If you used an earlier version, check the accounts in the settings after the upgrade: accounts already set are kept. For a question or a bug, leave a comment on this page.</p>
+</section>
