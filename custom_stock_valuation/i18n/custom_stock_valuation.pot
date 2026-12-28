@@ -1,0 +1,311 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* custom_stock_valuation
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-28 22:19+0000\n"
+"PO-Revision-Date: 2026-12-28 22:19+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: custom_stock_valuation
+#: model:ir.model,name:custom_stock_valuation.model_account_chart_template
+msgid "Account Chart Template"
+msgstr ""
+
+#. module: custom_stock_valuation
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_res_company__custom_stock_valuation_enabled
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_res_config_settings__custom_stock_valuation_enabled
+#: model_terms:ir.ui.view,arch_db:custom_stock_valuation.product_category_form_view_inherit_stock_valuation
+#: model_terms:ir.ui.view,arch_db:custom_stock_valuation.res_config_settings_view_form_inherit_stock_valuation
+msgid "Automated Stock Valuation"
+msgstr ""
+
+#. module: custom_stock_valuation
+#: model:ir.model,name:custom_stock_valuation.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: custom_stock_valuation
+#: model_terms:ir.ui.view,arch_db:custom_stock_valuation.product_category_form_view_inherit_stock_valuation
+msgid "Company default"
+msgstr ""
+
+#. module: custom_stock_valuation
+#: model:ir.model,name:custom_stock_valuation.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: custom_stock_valuation
+#. odoo-python
+#: code:addons/custom_stock_valuation/models/product_product.py:0
+#: model_terms:ir.ui.view,arch_db:custom_stock_valuation.product_category_form_view_inherit_stock_valuation
+#: model_terms:ir.ui.view,arch_db:custom_stock_valuation.res_config_settings_view_form_inherit_stock_valuation
+msgid "Cost of Goods Sold"
+msgstr ""
+
+#. module: custom_stock_valuation
+#: model:ir.model.fields,help:custom_stock_valuation.field_account_move_line__valuation_amount
+msgid ""
+"Cost of goods sold (customer) or goods received (vendor) posted by the "
+"valuation engine for this invoice line. Negative on credit notes."
+msgstr ""
+
+#. module: custom_stock_valuation
+#: model:ir.model.fields,help:custom_stock_valuation.field_product_category__property_stock_input_account_id
+msgid "Credited on receipt, debited on vendor bill."
+msgstr ""
+
+#. module: custom_stock_valuation
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_product_category__custom_stock_valuation_enabled
+msgid "Custom Stock Valuation Enabled"
+msgstr ""
+
+#. module: custom_stock_valuation
+#: model:ir.model.fields,help:custom_stock_valuation.field_product_category__property_production_account_id
+msgid "Debited on component consumption, credited on finished goods receipt."
+msgstr ""
+
+#. module: custom_stock_valuation
+#: model:ir.model.fields,help:custom_stock_valuation.field_product_category__property_stock_output_account_id
+msgid ""
+"Debited on delivery, credited when the cost of goods sold is recognised."
+msgstr ""
+
+#. module: custom_stock_valuation
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_account_chart_template__display_name
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_account_move__display_name
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_product_category__display_name
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_product_product__display_name
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_res_company__display_name
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_stock_landed_cost__display_name
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_stock_move__display_name
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_stock_move_line__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: custom_stock_valuation
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_res_company__property_account_expense_categ_id
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_res_config_settings__property_account_expense_categ_id
+msgid "Engine: Cost of Goods Sold"
+msgstr ""
+
+#. module: custom_stock_valuation
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_res_company__property_stock_valuation_account_id
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_res_config_settings__property_stock_valuation_account_id
+msgid "Engine: Stock Valuation"
+msgstr ""
+
+#. module: custom_stock_valuation
+#: model:ir.model.fields,help:custom_stock_valuation.field_stock_move__valuation_move_id
+msgid "First journal entry generated by the valuation engine for this move."
+msgstr ""
+
+#. module: custom_stock_valuation
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_account_chart_template__id
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_account_move__id
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_account_move_line__id
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_product_category__id
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_product_product__id
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_res_company__id
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_res_config_settings__id
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_stock_landed_cost__id
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_stock_move__id
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_stock_move_line__id
+msgid "ID"
+msgstr ""
+
+#. module: custom_stock_valuation
+#. odoo-python
+#: code:addons/custom_stock_valuation/models/product_product.py:0
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_product_category__property_inventory_loss_account_id
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_res_company__property_inventory_loss_account_id
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_res_config_settings__property_inventory_loss_account_id
+msgid "Inventory Loss"
+msgstr ""
+
+#. module: custom_stock_valuation
+#: model:ir.model.fields,help:custom_stock_valuation.field_account_bank_statement_line__valuation_origin_id
+#: model:ir.model.fields,help:custom_stock_valuation.field_account_move__valuation_origin_id
+msgid "Invoice or bill that generated this valuation entry."
+msgstr ""
+
+#. module: custom_stock_valuation
+#: model:ir.model,name:custom_stock_valuation.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: custom_stock_valuation
+#: model:ir.model,name:custom_stock_valuation.model_account_move_line
+msgid "Journal Item"
+msgstr ""
+
+#. module: custom_stock_valuation
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_account_bank_statement_line__stock_landed_cost_valuation_id
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_account_move__stock_landed_cost_valuation_id
+msgid "Landed Cost Valuation"
+msgstr ""
+
+#. module: custom_stock_valuation
+#: model:ir.model.fields,help:custom_stock_valuation.field_res_company__custom_stock_valuation_enabled
+#: model:ir.model.fields,help:custom_stock_valuation.field_res_config_settings__custom_stock_valuation_enabled
+msgid ""
+"Post a journal entry at each stock move for the product categories whose "
+"Inventory Valuation is 'Periodic (at closing)'."
+msgstr ""
+
+#. module: custom_stock_valuation
+#: model_terms:ir.ui.view,arch_db:custom_stock_valuation.res_config_settings_view_form_inherit_stock_valuation
+msgid ""
+"Post a journal entry at each stock move for the product categories whose "
+"Inventory Valuation is Periodic (at closing)."
+msgstr ""
+
+#. module: custom_stock_valuation
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_stock_move__valuation_posted_value
+msgid "Posted Value"
+msgstr ""
+
+#. module: custom_stock_valuation
+#: model:ir.model,name:custom_stock_valuation.model_product_category
+msgid "Product Category"
+msgstr ""
+
+#. module: custom_stock_valuation
+#: model:ir.model,name:custom_stock_valuation.model_stock_move_line
+msgid "Product Moves (Stock Move Line)"
+msgstr ""
+
+#. module: custom_stock_valuation
+#: model:ir.model,name:custom_stock_valuation.model_product_product
+msgid "Product Variant"
+msgstr ""
+
+#. module: custom_stock_valuation
+#. odoo-python
+#: code:addons/custom_stock_valuation/models/product_product.py:0
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_product_category__property_production_account_id
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_res_company__property_production_account_id
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_res_config_settings__property_production_account_id
+msgid "Production / WIP"
+msgstr ""
+
+#. module: custom_stock_valuation
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_account_bank_statement_line__valuation_stock_move_id
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_account_move__valuation_stock_move_id
+msgid "Revalued Stock Move"
+msgstr ""
+
+#. module: custom_stock_valuation
+#. odoo-python
+#: code:addons/custom_stock_valuation/models/account_move.py:0
+msgid "Reversal of: %s"
+msgstr ""
+
+#. module: custom_stock_valuation
+#. odoo-python
+#: code:addons/custom_stock_valuation/models/product_product.py:0
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_product_category__property_stock_input_account_id
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_res_company__property_stock_input_account_id
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_res_config_settings__property_stock_input_account_id
+msgid "Stock Input (GR/IR)"
+msgstr ""
+
+#. module: custom_stock_valuation
+#: model:ir.model,name:custom_stock_valuation.model_stock_landed_cost
+msgid "Stock Landed Cost"
+msgstr ""
+
+#. module: custom_stock_valuation
+#: model:ir.model,name:custom_stock_valuation.model_stock_move
+msgid "Stock Move"
+msgstr ""
+
+#. module: custom_stock_valuation
+#. odoo-python
+#: code:addons/custom_stock_valuation/models/product_product.py:0
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_product_category__property_stock_output_account_id
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_res_company__property_stock_output_account_id
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_res_config_settings__property_stock_output_account_id
+msgid "Stock Output (Interim)"
+msgstr ""
+
+#. module: custom_stock_valuation
+#. odoo-python
+#: code:addons/custom_stock_valuation/models/product_product.py:0
+#: model_terms:ir.ui.view,arch_db:custom_stock_valuation.product_category_form_view_inherit_stock_valuation
+#: model_terms:ir.ui.view,arch_db:custom_stock_valuation.res_config_settings_view_form_inherit_stock_valuation
+msgid "Stock Valuation"
+msgstr ""
+
+#. module: custom_stock_valuation
+#. odoo-python
+#: code:addons/custom_stock_valuation/models/product_product.py:0
+msgid ""
+"The account '%(account)s' is missing for the product '%(product)s'.\n"
+"Set it on the product category '%(category)s' or in Invoicing > Configuration > Settings > Automated Stock Valuation."
+msgstr ""
+
+#. module: custom_stock_valuation
+#. odoo-python
+#: code:addons/custom_stock_valuation/models/account_move.py:0
+msgid ""
+"The valuation entry cannot be posted: create a journal of type "
+"'Miscellaneous' or set the Stock Journal of the company."
+msgstr ""
+
+#. module: custom_stock_valuation
+#: model:ir.model.fields,help:custom_stock_valuation.field_product_category__property_inventory_loss_account_id
+msgid "Used for inventory counts and scrap."
+msgstr ""
+
+#. module: custom_stock_valuation
+#: model_terms:ir.ui.view,arch_db:custom_stock_valuation.res_config_settings_view_form_inherit_stock_valuation
+msgid "Used when the product category has no specific account."
+msgstr ""
+
+#. module: custom_stock_valuation
+#: model_terms:ir.ui.view,arch_db:custom_stock_valuation.res_config_settings_view_form_inherit_stock_valuation
+msgid "Valuation Accounts"
+msgstr ""
+
+#. module: custom_stock_valuation
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_account_move_line__valuation_amount
+msgid "Valuation Amount"
+msgstr ""
+
+#. module: custom_stock_valuation
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_stock_landed_cost__valuation_move_ids
+msgid "Valuation Entries"
+msgstr ""
+
+#. module: custom_stock_valuation
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_stock_move__valuation_move_id
+msgid "Valuation Journal Entry"
+msgstr ""
+
+#. module: custom_stock_valuation
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_account_bank_statement_line__valuation_origin_id
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_account_move__valuation_origin_id
+msgid "Valuation Source Document"
+msgstr ""
+
+#. module: custom_stock_valuation
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_account_bank_statement_line__valuation_stock_move_amount
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_account_move__valuation_stock_move_amount
+msgid "Valuation Stock Move Amount"
+msgstr ""
+
+#. module: custom_stock_valuation
+#: model:ir.model.fields,help:custom_stock_valuation.field_stock_move__valuation_posted_value
+msgid "Value of this move already posted by the valuation engine."
+msgstr ""

@@ -1,2 +1,2 @@
 from . import models
-from .hooks import setup_accounts
+from .hooks import post_init_hook
