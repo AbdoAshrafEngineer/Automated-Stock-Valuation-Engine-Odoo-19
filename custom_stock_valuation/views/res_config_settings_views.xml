@@ -6,18 +6,17 @@
         <field name="inherit_id" ref="account.res_config_settings_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//app[@name='account']" position="inside">
-                <block title="Automated Stock Valuation" name="stock_valuation_setting_container">
-                    <setting id="custom_stock_valuation" company_dependent="1"
-                             help="Post a journal entry at each stock move for the product categories whose Inventory Valuation is Periodic (at closing).">
-                        <field name="custom_stock_valuation_enabled"/>
+                <block title="Inventory Valuation" name="stock_valuation_setting_container">
+                    <setting id="custom_stock_valuation" company_dependent="1" string="Default Method"
+                             help="When the inventory is posted to the ledger. Each product category may use another method.">
+                        <field name="csv_inventory_valuation" widget="radio" required="1"/>
                     </setting>
-                    <setting id="custom_stock_valuation_accounts" string="Valuation Accounts" company_dependent="1"
-                             help="Used when the product category has no specific account."
-                             invisible="not custom_stock_valuation_enabled">
+                    <setting id="custom_stock_valuation_accounts" string="Accounts" company_dependent="1"
+                             help="Used when the product category has no specific account. The interim accounts are only used by the method Perpetual (at stock move).">
                         <div class="content-group">
                             <div class="row mt16">
-                                <label for="property_stock_valuation_account_id" string="Stock Valuation" class="col-lg-5 o_light_label"/>
-                                <field name="property_stock_valuation_account_id"/>
+                                <label for="csv_stock_valuation_account_id" class="col-lg-5 o_light_label"/>
+                                <field name="csv_stock_valuation_account_id"/>
                             </div>
                             <div class="row">
                                 <label for="property_stock_input_account_id" class="col-lg-5 o_light_label"/>
@@ -28,8 +27,8 @@
                                 <field name="property_stock_output_account_id"/>
                             </div>
                             <div class="row">
-                                <label for="property_account_expense_categ_id" string="Cost of Goods Sold" class="col-lg-5 o_light_label"/>
-                                <field name="property_account_expense_categ_id"/>
+                                <label for="csv_expense_account_id" class="col-lg-5 o_light_label"/>
+                                <field name="csv_expense_account_id"/>
                             </div>
                             <div class="row">
                                 <label for="property_production_account_id" class="col-lg-5 o_light_label"/>

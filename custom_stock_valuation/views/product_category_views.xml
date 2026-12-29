@@ -5,21 +5,33 @@
         <field name="model">product.category</field>
         <field name="inherit_id" ref="stock_account.view_category_property_form_stock"/>
         <field name="arch" type="xml">
+            <field name="property_valuation" position="attributes">
+                <attribute name="widget">radio</attribute>
+                <attribute name="required">True</attribute>
+                <!-- Odoo hides the field from the Invoicing administrators. -->
+                <attribute name="groups">account.group_account_readonly,account.group_account_manager,stock.group_stock_manager</attribute>
+            </field>
             <xpath expr="//field[@name='property_valuation']/.." position="after">
-                <group string="Automated Stock Valuation" name="custom_stock_valuation"
+                <group string="Interim Accounts" name="custom_stock_valuation"
                        groups="account.group_account_manager,account.group_account_readonly"
-                       invisible="not custom_stock_valuation_enabled or property_valuation == 'real_time'">
-                    <field name="custom_stock_valuation_enabled" invisible="1"/>
-                    <!-- Standard fields: Odoo already shows them to the users with the
-                         full accounting features, but not to the Invoicing administrators. -->
+                       invisible="property_valuation != 'stock_move'">
+                    <p class="text-muted" colspan="2">
+                        Each receipt, delivery, production, count and scrap posts its own entry. The interim accounts hold what is received but not billed, and delivered but not invoiced.
+                    </p>
+                    <!-- Standard fields, that Odoo only shows with the full accounting features. -->
                     <field name="property_stock_valuation_account_id" string="Stock Valuation" placeholder="Company default"
                            groups="!account.group_account_readonly"/>
                     <field name="property_account_expense_categ_id" string="Cost of Goods Sold" placeholder="Company default"
                            groups="!account.group_account_readonly"/>
-                    <field name="property_stock_input_account_id" placeholder="Company default"/>
-                    <field name="property_stock_output_account_id" placeholder="Company default"/>
-                    <field name="property_production_account_id" placeholder="Company default"/>
-                    <field name="property_inventory_loss_account_id" placeholder="Company default"/>
+                    <field name="property_stock_input_account_id" placeholder="Company default"
+                           domain="[('account_type', '=', 'liability_current')]"/>
+                    <field name="property_stock_output_account_id" placeholder="Company default"
+                           domain="[('account_type', '=', 'asset_current')]"/>
+                    <field name="property_production_account_id" placeholder="Company default"
+                           domain="[('account_type', '=', 'asset_current')]"/>
+                    <field name="property_inventory_loss_account_id" placeholder="Company default"
+                           domain="[('account_type', 'in', ('expense', 'expense_direct_cost'))]"/>
+                    <field name="property_price_difference_account_id" string="Price Difference" placeholder="Cost of Goods Sold"/>
                 </group>
             </xpath>
         </field>

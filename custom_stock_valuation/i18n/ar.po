@@ -17,22 +17,30 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
 
 #. module: custom_stock_valuation
+#. odoo-python
+#: code:addons/custom_stock_valuation/models/mrp_production.py:0
+msgid "%s - Production costs"
+msgstr "%s - تكاليف الإنتاج"
+
+#. module: custom_stock_valuation
 #: model:ir.model,name:custom_stock_valuation.model_account_chart_template
 msgid "Account Chart Template"
 msgstr ""
 
 #. module: custom_stock_valuation
-#: model:ir.model.fields,field_description:custom_stock_valuation.field_res_company__custom_stock_valuation_enabled
-#: model:ir.model.fields,field_description:custom_stock_valuation.field_res_config_settings__custom_stock_valuation_enabled
-#: model_terms:ir.ui.view,arch_db:custom_stock_valuation.product_category_form_view_inherit_stock_valuation
 #: model_terms:ir.ui.view,arch_db:custom_stock_valuation.res_config_settings_view_form_inherit_stock_valuation
-msgid "Automated Stock Valuation"
-msgstr "تقييم المخزون الآلي"
+msgid "Accounts"
+msgstr "الحسابات"
 
 #. module: custom_stock_valuation
 #: model:ir.model,name:custom_stock_valuation.model_res_company
 msgid "Companies"
 msgstr ""
+
+#. module: custom_stock_valuation
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_mrp_production__company_currency_id
+msgid "Company Currency"
+msgstr "عملة الشركة"
 
 #. module: custom_stock_valuation
 #: model_terms:ir.ui.view,arch_db:custom_stock_valuation.product_category_form_view_inherit_stock_valuation
@@ -45,10 +53,8 @@ msgid "Config Settings"
 msgstr ""
 
 #. module: custom_stock_valuation
-#. odoo-python
-#: code:addons/custom_stock_valuation/models/product_product.py:0
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_res_config_settings__csv_expense_account_id
 #: model_terms:ir.ui.view,arch_db:custom_stock_valuation.product_category_form_view_inherit_stock_valuation
-#: model_terms:ir.ui.view,arch_db:custom_stock_valuation.res_config_settings_view_form_inherit_stock_valuation
 msgid "Cost of Goods Sold"
 msgstr "تكلفة البضاعة المباعة"
 
@@ -67,11 +73,6 @@ msgid "Credited on receipt, debited on vendor bill."
 msgstr "يُجعل دائنًا عند الاستلام ومدينًا عند ترحيل فاتورة المورد."
 
 #. module: custom_stock_valuation
-#: model:ir.model.fields,field_description:custom_stock_valuation.field_product_category__custom_stock_valuation_enabled
-msgid "Custom Stock Valuation Enabled"
-msgstr "تقييم المخزون الآلي مفعّل"
-
-#. module: custom_stock_valuation
 #: model:ir.model.fields,help:custom_stock_valuation.field_product_category__property_production_account_id
 msgid "Debited on component consumption, credited on finished goods receipt."
 msgstr "يُجعل مدينًا عند صرف المكونات ودائنًا عند استلام المنتج التام."
@@ -83,30 +84,41 @@ msgid ""
 msgstr "يُجعل مدينًا عند التسليم ودائنًا عند إثبات تكلفة البضاعة المباعة."
 
 #. module: custom_stock_valuation
+#: model_terms:ir.ui.view,arch_db:custom_stock_valuation.res_config_settings_view_form_inherit_stock_valuation
+msgid "Default Method"
+msgstr "الطريقة الافتراضية"
+
+#. module: custom_stock_valuation
 #: model:ir.model.fields,field_description:custom_stock_valuation.field_account_chart_template__display_name
 #: model:ir.model.fields,field_description:custom_stock_valuation.field_account_move__display_name
 #: model:ir.model.fields,field_description:custom_stock_valuation.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_mrp_production__display_name
 #: model:ir.model.fields,field_description:custom_stock_valuation.field_product_category__display_name
-#: model:ir.model.fields,field_description:custom_stock_valuation.field_product_product__display_name
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_product_template__display_name
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_purchase_order_line__display_name
 #: model:ir.model.fields,field_description:custom_stock_valuation.field_res_company__display_name
 #: model:ir.model.fields,field_description:custom_stock_valuation.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_sale_order_line__display_name
 #: model:ir.model.fields,field_description:custom_stock_valuation.field_stock_landed_cost__display_name
 #: model:ir.model.fields,field_description:custom_stock_valuation.field_stock_move__display_name
-#: model:ir.model.fields,field_description:custom_stock_valuation.field_stock_move_line__display_name
 msgid "Display Name"
 msgstr ""
 
 #. module: custom_stock_valuation
-#: model:ir.model.fields,field_description:custom_stock_valuation.field_res_company__property_account_expense_categ_id
-#: model:ir.model.fields,field_description:custom_stock_valuation.field_res_config_settings__property_account_expense_categ_id
-msgid "Engine: Cost of Goods Sold"
-msgstr "المحرك: تكلفة البضاعة المباعة"
+#: model_terms:ir.ui.view,arch_db:custom_stock_valuation.product_category_form_view_inherit_stock_valuation
+msgid ""
+"Each receipt, delivery, production, count and scrap posts its own entry. The"
+" interim accounts hold what is received but not billed, and delivered but "
+"not invoiced."
+msgstr ""
+"يُرحَّل قيد مستقل لكل استلام وتسليم وإنتاج وجرد وإتلاف. وتُظهر الحسابات "
+"الوسيطة ما استُلم ولم تصل فاتورته، وما سُلّم ولم يُفوتر."
 
 #. module: custom_stock_valuation
-#: model:ir.model.fields,field_description:custom_stock_valuation.field_res_company__property_stock_valuation_account_id
-#: model:ir.model.fields,field_description:custom_stock_valuation.field_res_config_settings__property_stock_valuation_account_id
-msgid "Engine: Stock Valuation"
-msgstr "المحرك: تقييم المخزون"
+#. odoo-python
+#: code:addons/custom_stock_valuation/models/product.py:0
+msgid "Expense"
+msgstr "المصروف"
 
 #. module: custom_stock_valuation
 #: model:ir.model.fields,help:custom_stock_valuation.field_stock_move__valuation_move_id
@@ -117,24 +129,36 @@ msgstr "أول قيد أنشأه محرك التقييم لهذه الحركة."
 #: model:ir.model.fields,field_description:custom_stock_valuation.field_account_chart_template__id
 #: model:ir.model.fields,field_description:custom_stock_valuation.field_account_move__id
 #: model:ir.model.fields,field_description:custom_stock_valuation.field_account_move_line__id
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_mrp_production__id
 #: model:ir.model.fields,field_description:custom_stock_valuation.field_product_category__id
-#: model:ir.model.fields,field_description:custom_stock_valuation.field_product_product__id
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_product_template__id
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_purchase_order_line__id
 #: model:ir.model.fields,field_description:custom_stock_valuation.field_res_company__id
 #: model:ir.model.fields,field_description:custom_stock_valuation.field_res_config_settings__id
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_sale_order_line__id
 #: model:ir.model.fields,field_description:custom_stock_valuation.field_stock_landed_cost__id
 #: model:ir.model.fields,field_description:custom_stock_valuation.field_stock_move__id
-#: model:ir.model.fields,field_description:custom_stock_valuation.field_stock_move_line__id
 msgid "ID"
 msgstr ""
 
 #. module: custom_stock_valuation
-#. odoo-python
-#: code:addons/custom_stock_valuation/models/product_product.py:0
+#: model_terms:ir.ui.view,arch_db:custom_stock_valuation.product_category_form_view_inherit_stock_valuation
+msgid "Interim Accounts"
+msgstr "الحسابات الوسيطة"
+
+#. module: custom_stock_valuation
 #: model:ir.model.fields,field_description:custom_stock_valuation.field_product_category__property_inventory_loss_account_id
 #: model:ir.model.fields,field_description:custom_stock_valuation.field_res_company__property_inventory_loss_account_id
 #: model:ir.model.fields,field_description:custom_stock_valuation.field_res_config_settings__property_inventory_loss_account_id
 msgid "Inventory Loss"
 msgstr "خسائر المخزون"
+
+#. module: custom_stock_valuation
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_product_category__property_valuation
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_res_config_settings__csv_inventory_valuation
+#: model_terms:ir.ui.view,arch_db:custom_stock_valuation.res_config_settings_view_form_inherit_stock_valuation
+msgid "Inventory Valuation"
+msgstr "تقييم المخزون"
 
 #. module: custom_stock_valuation
 #: model:ir.model.fields,help:custom_stock_valuation.field_account_bank_statement_line__valuation_origin_id
@@ -145,12 +169,12 @@ msgstr "فاتورة العميل أو المورد التي نتج عنها ق�
 #. module: custom_stock_valuation
 #: model:ir.model,name:custom_stock_valuation.model_account_move
 msgid "Journal Entry"
-msgstr ""
+msgstr "قيد اليومية"
 
 #. module: custom_stock_valuation
 #: model:ir.model,name:custom_stock_valuation.model_account_move_line
 msgid "Journal Item"
-msgstr ""
+msgstr "عنصر اليومية"
 
 #. module: custom_stock_valuation
 #: model:ir.model.fields,field_description:custom_stock_valuation.field_account_bank_statement_line__stock_landed_cost_valuation_id
@@ -159,23 +183,59 @@ msgid "Landed Cost Valuation"
 msgstr "تقييم التكلفة الإضافية"
 
 #. module: custom_stock_valuation
-#: model:ir.model.fields,help:custom_stock_valuation.field_res_company__custom_stock_valuation_enabled
-#: model:ir.model.fields,help:custom_stock_valuation.field_res_config_settings__custom_stock_valuation_enabled
-msgid ""
-"Post a journal entry at each stock move for the product categories whose "
-"Inventory Valuation is 'Periodic (at closing)'."
-msgstr ""
-"ترحيل قيد يومية مع كل حركة مخزون لفئات المنتجات التي يكون تقييم مخزونها "
-"«دوري (عند الإقفال)»."
+#: model:ir.model,name:custom_stock_valuation.model_mrp_production
+msgid "Manufacturing Order"
+msgstr "أمر التصنيع"
 
 #. module: custom_stock_valuation
-#: model_terms:ir.ui.view,arch_db:custom_stock_valuation.res_config_settings_view_form_inherit_stock_valuation
+#: model:ir.model.fields,help:custom_stock_valuation.field_stock_move__valuation_landed_cost
+msgid "Part of the posted value that comes from landed costs."
+msgstr "الجزء الناتج عن التكاليف الإضافية من القيمة المرحّلة."
+
+#. module: custom_stock_valuation
+#: model:ir.model.fields,help:custom_stock_valuation.field_product_category__property_valuation
 msgid ""
-"Post a journal entry at each stock move for the product categories whose "
-"Inventory Valuation is Periodic (at closing)."
+"Periodic (at closing): The inventory is valued by the closing entry of the inventory valuation report.\n"
+"        Perpetual (at invoicing): The inventory is valued when the products are billed or invoiced.\n"
+"        Perpetual (at stock move): The inventory is valued when the products are received, delivered, produced or scrapped. Interim accounts hold the goods received but not billed, and delivered but not invoiced.\n"
+"        "
 msgstr ""
-"ترحيل قيد يومية مع كل حركة مخزون لفئات المنتجات التي يكون تقييم مخزونها "
-"«دوري (عند الإقفال)»."
+"دوري (عند الإقفال): يُقيَّم المخزون بقيد الإقفال في تقرير تقييم المخزون.\n"
+"        دائم (عند الفوترة): يُقيَّم المخزون عند فوترة المنتجات.\n"
+"        دائم (عند حركة المخزون): يُقيَّم المخزون عند استلام المنتجات أو تسليمها أو إنتاجها أو إتلافها. وتُظهر الحسابات الوسيطة البضاعة المستلمة غير المفوترة والمسلّمة غير المفوترة.\n"
+"        "
+
+#. module: custom_stock_valuation
+#: model:ir.model.fields.selection,name:custom_stock_valuation.selection__product_category__property_valuation__stock_move
+#: model:ir.model.fields.selection,name:custom_stock_valuation.selection__product_template__valuation__stock_move
+#: model:ir.model.fields.selection,name:custom_stock_valuation.selection__res_company__inventory_valuation__stock_move
+msgid "Perpetual (at stock move)"
+msgstr "دائم (عند حركة المخزون)"
+
+#. module: custom_stock_valuation
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_stock_move__valuation_posted_counterpart
+msgid "Posted Counterpart"
+msgstr "القيمة المقابلة المرحّلة"
+
+#. module: custom_stock_valuation
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_mrp_production__valuation_posted_extra
+msgid "Posted Extra Cost"
+msgstr "التكلفة الإضافية المرحّلة"
+
+#. module: custom_stock_valuation
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_mrp_production__valuation_posted_labour
+msgid "Posted Labour"
+msgstr "تكلفة العمالة المرحّلة"
+
+#. module: custom_stock_valuation
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_stock_move__valuation_landed_cost
+msgid "Posted Landed Cost"
+msgstr "التكاليف الإضافية المرحّلة للشحنة"
+
+#. module: custom_stock_valuation
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_stock_move__valuation_posted_qty
+msgid "Posted Quantity"
+msgstr "الكمية المرحّلة"
 
 #. module: custom_stock_valuation
 #: model:ir.model.fields,field_description:custom_stock_valuation.field_stock_move__valuation_posted_value
@@ -183,23 +243,26 @@ msgid "Posted Value"
 msgstr "القيمة المرحّلة"
 
 #. module: custom_stock_valuation
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_stock_move__is_valuation_tracked
+msgid "Posted by the Valuation Engine"
+msgstr "مرحّل بواسطة محرك التقييم"
+
+#. module: custom_stock_valuation
+#: model_terms:ir.ui.view,arch_db:custom_stock_valuation.product_category_form_view_inherit_stock_valuation
+msgid "Price Difference"
+msgstr "فرق السعر"
+
+#. module: custom_stock_valuation
+#: model:ir.model,name:custom_stock_valuation.model_product_template
+msgid "Product"
+msgstr "المنتج"
+
+#. module: custom_stock_valuation
 #: model:ir.model,name:custom_stock_valuation.model_product_category
 msgid "Product Category"
-msgstr ""
+msgstr "فئة المنتج"
 
 #. module: custom_stock_valuation
-#: model:ir.model,name:custom_stock_valuation.model_stock_move_line
-msgid "Product Moves (Stock Move Line)"
-msgstr ""
-
-#. module: custom_stock_valuation
-#: model:ir.model,name:custom_stock_valuation.model_product_product
-msgid "Product Variant"
-msgstr ""
-
-#. module: custom_stock_valuation
-#. odoo-python
-#: code:addons/custom_stock_valuation/models/product_product.py:0
 #: model:ir.model.fields,field_description:custom_stock_valuation.field_product_category__property_production_account_id
 #: model:ir.model.fields,field_description:custom_stock_valuation.field_res_company__property_production_account_id
 #: model:ir.model.fields,field_description:custom_stock_valuation.field_res_config_settings__property_production_account_id
@@ -207,10 +270,9 @@ msgid "Production / WIP"
 msgstr "الإنتاج تحت التشغيل"
 
 #. module: custom_stock_valuation
-#: model:ir.model.fields,field_description:custom_stock_valuation.field_account_bank_statement_line__valuation_stock_move_id
-#: model:ir.model.fields,field_description:custom_stock_valuation.field_account_move__valuation_stock_move_id
-msgid "Revalued Stock Move"
-msgstr "حركة المخزون المعاد تقييمها"
+#: model:ir.model,name:custom_stock_valuation.model_purchase_order_line
+msgid "Purchase Order Line"
+msgstr "بند أمر الشراء"
 
 #. module: custom_stock_valuation
 #. odoo-python
@@ -219,8 +281,11 @@ msgid "Reversal of: %s"
 msgstr "عكس القيد: %s"
 
 #. module: custom_stock_valuation
-#. odoo-python
-#: code:addons/custom_stock_valuation/models/product_product.py:0
+#: model:ir.model,name:custom_stock_valuation.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "بند أمر المبيعات"
+
+#. module: custom_stock_valuation
 #: model:ir.model.fields,field_description:custom_stock_valuation.field_product_category__property_stock_input_account_id
 #: model:ir.model.fields,field_description:custom_stock_valuation.field_res_company__property_stock_input_account_id
 #: model:ir.model.fields,field_description:custom_stock_valuation.field_res_config_settings__property_stock_input_account_id
@@ -230,16 +295,14 @@ msgstr "وسيط الاستلام (بضاعة مستلمة غير مفوترة)"
 #. module: custom_stock_valuation
 #: model:ir.model,name:custom_stock_valuation.model_stock_landed_cost
 msgid "Stock Landed Cost"
-msgstr ""
+msgstr "تكاليف المخزون الإضافية"
 
 #. module: custom_stock_valuation
 #: model:ir.model,name:custom_stock_valuation.model_stock_move
 msgid "Stock Move"
-msgstr ""
+msgstr "حركة المخزون"
 
 #. module: custom_stock_valuation
-#. odoo-python
-#: code:addons/custom_stock_valuation/models/product_product.py:0
 #: model:ir.model.fields,field_description:custom_stock_valuation.field_product_category__property_stock_output_account_id
 #: model:ir.model.fields,field_description:custom_stock_valuation.field_res_company__property_stock_output_account_id
 #: model:ir.model.fields,field_description:custom_stock_valuation.field_res_config_settings__property_stock_output_account_id
@@ -248,31 +311,48 @@ msgstr "وسيط التسليم (بضاعة مسلّمة غير مفوترة)"
 
 #. module: custom_stock_valuation
 #. odoo-python
-#: code:addons/custom_stock_valuation/models/product_product.py:0
+#: code:addons/custom_stock_valuation/models/product.py:0
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_res_config_settings__csv_stock_valuation_account_id
 #: model_terms:ir.ui.view,arch_db:custom_stock_valuation.product_category_form_view_inherit_stock_valuation
-#: model_terms:ir.ui.view,arch_db:custom_stock_valuation.res_config_settings_view_form_inherit_stock_valuation
 msgid "Stock Valuation"
 msgstr "تقييم المخزون"
 
 #. module: custom_stock_valuation
 #. odoo-python
-#: code:addons/custom_stock_valuation/models/product_product.py:0
+#: code:addons/custom_stock_valuation/models/product.py:0
 msgid ""
 "The account '%(account)s' is missing for the product '%(product)s'.\n"
-"Set it on the product category '%(category)s' or in Invoicing > Configuration > Settings > Automated Stock Valuation."
+"Set it on the product category '%(category)s' or in Invoicing > Configuration > Settings > Inventory Valuation."
 msgstr ""
-"الحساب «%(account)s» غير محدد للمنتج «%(product)s».\n"
-"حدّده في فئة المنتج «%(category)s» أو من الفوترة > التهيئة > الإعدادات > تقييم المخزون الآلي."
+"الحساب '%(account)s' غير محدد للمنتج '%(product)s'.\n"
+"حدده في فئة المنتج '%(category)s' أو في الفوترة > التهيئة > الإعدادات > تقييم المخزون."
+
+#. module: custom_stock_valuation
+#: model:ir.model.fields,help:custom_stock_valuation.field_stock_move__is_valuation_tracked
+msgid ""
+"The engine posted this move, and keeps following its value even if the "
+"valuation method changes. The moves done with another method are never "
+"posted afterwards."
+msgstr ""
+"رحّل المحرك هذه الحركة، ويستمر في متابعة قيمتها حتى لو تغيرت طريقة التقييم. "
+"أما الحركات المنفذة بطريقة أخرى فلا تُرحَّل لاحقًا."
+
+#. module: custom_stock_valuation
+#: model:ir.model.fields,help:custom_stock_valuation.field_res_config_settings__csv_expense_account_id
+msgid ""
+"The expense is accounted for when a vendor bill is validated, except in "
+"anglo-saxon accounting with perpetual inventory valuation in which case the "
+"expense (Cost of Goods Sold account) is recognized at the customer invoice "
+"validation."
+msgstr ""
 
 #. module: custom_stock_valuation
 #. odoo-python
-#: code:addons/custom_stock_valuation/models/account_move.py:0
+#: code:addons/custom_stock_valuation/models/res_company.py:0
 msgid ""
-"The valuation entry cannot be posted: create a journal of type "
-"'Miscellaneous' or set the Stock Journal of the company."
-msgstr ""
-"لا يمكن ترحيل قيد التقييم: أنشئ دفتر يومية من نوع «متنوع» أو حدّد دفتر يومية"
-" المخزون للشركة."
+"The valuation entry cannot be posted: set the Stock Journal of the company "
+"%s."
+msgstr "لا يمكن ترحيل قيد التقييم: حدد دفتر يومية المخزون للشركة %s."
 
 #. module: custom_stock_valuation
 #: model:ir.model.fields,help:custom_stock_valuation.field_product_category__property_inventory_loss_account_id
@@ -281,13 +361,19 @@ msgstr "يُستخدم في فروق الجرد والتوالف."
 
 #. module: custom_stock_valuation
 #: model_terms:ir.ui.view,arch_db:custom_stock_valuation.res_config_settings_view_form_inherit_stock_valuation
-msgid "Used when the product category has no specific account."
-msgstr "تُستخدم عندما لا يكون لفئة المنتج حساب خاص."
+msgid ""
+"Used when the product category has no specific account. The interim accounts"
+" are only used by the method Perpetual (at stock move)."
+msgstr ""
+"تُستخدم عندما لا يكون لفئة المنتج حساب محدد. الحسابات الوسيطة تستخدمها فقط "
+"طريقة «دائم (عند حركة المخزون)»."
 
 #. module: custom_stock_valuation
-#: model_terms:ir.ui.view,arch_db:custom_stock_valuation.res_config_settings_view_form_inherit_stock_valuation
-msgid "Valuation Accounts"
-msgstr "حسابات التقييم"
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_product_product__valuation
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_product_template__valuation
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_res_company__inventory_valuation
+msgid "Valuation"
+msgstr "التقييم"
 
 #. module: custom_stock_valuation
 #: model:ir.model.fields,field_description:custom_stock_valuation.field_account_move_line__valuation_amount
@@ -311,12 +397,50 @@ msgid "Valuation Source Document"
 msgstr "مستند التقييم الأصلي"
 
 #. module: custom_stock_valuation
-#: model:ir.model.fields,field_description:custom_stock_valuation.field_account_bank_statement_line__valuation_stock_move_amount
-#: model:ir.model.fields,field_description:custom_stock_valuation.field_account_move__valuation_stock_move_amount
-msgid "Valuation Stock Move Amount"
-msgstr "مبلغ إعادة تقييم الحركة"
+#: model:ir.model.fields,help:custom_stock_valuation.field_stock_move__valuation_move_value
+msgid ""
+"Value of the move when it was last posted. The later changes are split "
+"between the goods still in stock and the goods already gone."
+msgstr ""
+"قيمة الحركة عند آخر ترحيل. وتوزَّع التغييرات اللاحقة بين البضاعة المتبقية في"
+" المخزون والبضاعة التي خرجت منه."
+
+#. module: custom_stock_valuation
+#: model:ir.model.fields,help:custom_stock_valuation.field_stock_move__valuation_posted_counterpart
+msgid ""
+"Value posted to the counterpart account, e.g. the price of the goods "
+"received. It differs from the posted value at standard price."
+msgstr ""
+"القيمة المرحّلة إلى الحساب المقابل، مثل سعر البضاعة المستلمة. وتختلف عن "
+"القيمة المرحّلة عند استخدام السعر القياسي."
 
 #. module: custom_stock_valuation
 #: model:ir.model.fields,help:custom_stock_valuation.field_stock_move__valuation_posted_value
-msgid "Value of this move already posted by the valuation engine."
-msgstr "قيمة هذه الحركة التي سبق أن رحّلها محرك التقييم."
+msgid "Value posted to the stock valuation account."
+msgstr "القيمة المرحّلة إلى حساب تقييم المخزون."
+
+#. module: custom_stock_valuation
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_stock_move__valuation_move_value
+msgid "Valued Amount"
+msgstr "القيمة المقيَّمة"
+
+#. module: custom_stock_valuation
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_account_bank_statement_line__valuation_production_id
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_account_move__valuation_production_id
+msgid "Valued Manufacturing Order"
+msgstr "أمر التصنيع المقيَّم"
+
+#. module: custom_stock_valuation
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_account_bank_statement_line__valuation_stock_move_id
+#: model:ir.model.fields,field_description:custom_stock_valuation.field_account_move__valuation_stock_move_id
+msgid "Valued Stock Move"
+msgstr "حركة المخزون المقيَّمة"
+
+#. module: custom_stock_valuation
+#: model_terms:ir.ui.view,arch_db:custom_stock_valuation.res_config_settings_view_form_inherit_stock_valuation
+msgid ""
+"When the inventory is posted to the ledger. Each product category may use "
+"another method."
+msgstr ""
+"متى تُرحَّل قيمة المخزون إلى دفتر الأستاذ. ويمكن لكل فئة منتجات استخدام "
+"طريقة أخرى."

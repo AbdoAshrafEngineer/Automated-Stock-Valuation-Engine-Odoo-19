@@ -1,16 +1,23 @@
 {
     "name": "Automated Stock Valuation Engine",
-    "version": "19.0.3.0.0",
+    "version": "19.0.4.0.0",
     "summary": "Journal entries at every stock move: GR/IR, COGS, WIP, inventory loss and landed costs",
     "description": """
 Automated Stock Valuation Engine
 ================================
-Odoo 19 values inventory at closing (periodic) or at invoicing (perpetual).
-This module posts a journal entry when the goods actually move:
+Adds a third method to the Inventory Valuation of the product categories:
+
+- Periodic (at closing): standard Odoo
+- Perpetual (at invoicing): standard Odoo
+- Perpetual (at stock move): a journal entry when the goods actually move
+
+The three methods can be used side by side in the same company.
+
+What the new method posts:
 
 - Purchase: goods received / invoice received (GR/IR) clearing
 - Sale: interim account on delivery, cost of goods sold on invoice
-- Manufacturing: consumption and finished goods through a WIP account
+- Manufacturing: components, work centers, subcontracting and finished goods through a WIP account
 - Inventory counts and scrap
 - Landed costs
 - Returns, dropshipping and multi-currency
@@ -32,6 +39,7 @@ This module posts a journal entry when the goods actually move:
         "views/product_category_views.xml",
     ],
     "post_init_hook": "post_init_hook",
+    "uninstall_hook": "uninstall_hook",
     "installable": True,
     "application": False,
     "auto_install": False,

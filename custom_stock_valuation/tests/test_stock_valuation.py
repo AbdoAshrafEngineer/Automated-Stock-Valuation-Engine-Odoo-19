@@ -4,8 +4,7 @@ from odoo.tests import tagged
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 
 
-@tagged("post_install", "-at_install")
-class TestStockValuation(AccountTestInvoicingCommon):
+class StockValuationCommon(AccountTestInvoicingCommon):
 
     @classmethod
     def setUpClass(cls):
@@ -15,10 +14,11 @@ class TestStockValuation(AccountTestInvoicingCommon):
             + cls.env.ref("sales_team.group_sale_manager")
             + cls.env.ref("purchase.group_purchase_manager")
             + cls.env.ref("mrp.group_mrp_manager")
+            + cls.env.ref("account.group_account_manager")
         )
         cls.company = cls.env.company
         cls.warehouse = cls.env["stock.warehouse"].search([("company_id", "=", cls.company.id)], limit=1)
-        cls.stock_account = cls.company.property_stock_valuation_account_id
+        cls.stock_account = cls.company.account_stock_valuation_id
         cls.input_account = cls.company.property_stock_input_account_id
         cls.output_account = cls.company.property_stock_output_account_id
         cls.wip_account = cls.company.property_production_account_id
@@ -29,7 +29,7 @@ class TestStockValuation(AccountTestInvoicingCommon):
             method: cls.env["product.category"].create({
                 "name": method,
                 "property_cost_method": method,
-                "property_valuation": "periodic",
+                "property_valuation": "stock_move",
                 "property_account_expense_categ_id": cls.cogs_account.id,
             }) for method in ("standard", "average", "fifo")
         }
@@ -93,20 +93,40 @@ class TestStockValuation(AccountTestInvoicingCommon):
         invoice.action_post()
         return invoice
 
-    def _return(self, picking, qty):
+    def _create_return(self, picking):
         wizard = self.env["stock.return.picking"].with_context(
-            active_id=picking.id, active_model="stock.picking").create({})
-        wizard.product_return_moves.quantity = qty
-        returned = self.env["stock.picking"].browse(wizard.action_create_returns()["res_id"])
-        returned.button_validate()
+            active_id=picking.id, active_ids=picking.ids, active_model="stock.picking").create({})
+        wizard.product_return_moves.quantity = 1
+        return wizard._create_return()
+
+    def _return(self, picking, qty):
+        returned = self._create_return(picking)
+        returned.move_ids.product_uom_qty = qty
+        returned.action_confirm()
+        returned.move_ids.write({"quantity": qty, "picked": True})
+        returned.with_context(skip_backorder=True).button_validate()
         self.assertEqual(returned.state, "done")
         return returned
 
-    def _credit_note(self, move):
+    def _produce(self, finished, component, component_qty, qty=1, **values):
+        production = self.env["mrp.production"].create({
+            "product_id": finished.id, "product_qty": qty,
+            "move_raw_ids": [Command.create({"product_id": component.id, "product_uom_qty": component_qty})],
+            **values,
+        })
+        production.action_confirm()
+        production.qty_producing = qty
+        production.move_raw_ids.write({"quantity": component_qty, "picked": True})
+        return production
+
+    def _credit_note(self, move, **line_values):
         wizard = self.env["account.move.reversal"].with_context(
             active_model="account.move", active_ids=move.ids).create({"journal_id": move.journal_id.id})
         refund = self.env["account.move"].browse(wizard.refund_moves()["res_id"])
         refund.invoice_date = fields.Date.today()
+        if line_values:
+            values = {"price_unit": line_values.pop("price")} if "price" in line_values else {}
+            refund.invoice_line_ids.write({**values, **line_values})
         refund.action_post()
         return refund
 
@@ -126,10 +146,13 @@ class TestStockValuation(AccountTestInvoicingCommon):
         self.env.flush_all()
         self.assertFalse(self.company._action_close_stock_valuation())
 
+
+@tagged("post_install", "-at_install")
+class TestStockValuation(StockValuationCommon):
+
     # -------------------------------------------------------------------- setup
 
     def test_setup_accounts(self):
-        self.assertEqual(self.stock_account, self.company.account_stock_valuation_id)
         self.assertEqual(self.input_account.account_type, "liability_current")
         self.assertIn("Stock Input", self.input_account.name)
         self.assertIn("Inventory Loss", self.loss_account.name)
@@ -175,7 +198,7 @@ class TestStockValuation(AccountTestInvoicingCommon):
         self.assertBalances(stock=72, output=40, input=0, cogs=8)
         # Back to draft, then posted at the original price.
         bill.button_draft()
-        self.assertBalances(stock=60, input=-100, cogs=0)
+        self.assertBalances(stock=60, output=40, input=-100, cogs=0)
         bill.invoice_line_ids.price_unit = 10
         bill.action_post()
         self.assertBalances(stock=60, input=0, cogs=0)
@@ -192,9 +215,12 @@ class TestStockValuation(AccountTestInvoicingCommon):
     def test_standard_price_variance(self):
         product = self._product("standard", cost=10)
         order = self._purchase(product, 10, 12)
-        self.assertBalances(stock=100, input=-100)
-        self._bill(order)
-        self.assertBalances(stock=100, input=0, cogs=20)
+        self.assertBalances(stock=100, input=-120, cogs=20)
+        bill = self._bill(order, price=13)
+        self.assertBalances(stock=100, input=0, cogs=30)
+        bill.button_draft()
+        self.assertBalances(stock=100, input=-120, cogs=20)
+        bill.action_post()
         self.assertClosingEmpty()
 
     def test_purchase_return(self):
@@ -308,7 +334,9 @@ class TestStockValuation(AccountTestInvoicingCommon):
                 "inventory_quantity": counted,
             }).action_apply_inventory()
             self.assertBalances(stock=stock, loss=100 - stock)
-        self.env["stock.scrap"].create({"product_id": product.id, "scrap_qty": 2}).action_validate()
+        scrap = self.env["stock.scrap"].create({"product_id": product.id, "scrap_qty": 2})
+        scrap.action_validate()
+        self.assertIn("SCRAP/", scrap.move_ids.valuation_move_id.ref)
         self.assertBalances(stock=70, loss=30)
         self.assertClosingEmpty()
 
@@ -348,9 +376,9 @@ class TestStockValuation(AccountTestInvoicingCommon):
         })
         cost.button_validate()
         self.assertEqual(len(cost.valuation_move_ids), 1)
-        self.assertBalances(stock=90, cogs=-30)
+        self.assertBalances(stock=90, output=40, cogs=-30)
         self._bill(order)
-        self.assertBalances(stock=90, input=0, cogs=-30)
+        self.assertBalances(stock=90, output=40, input=0, cogs=-30)
         self.assertClosingEmpty()
 
     # ------------------------------------------------------------------- guards
@@ -366,15 +394,9 @@ class TestStockValuation(AccountTestInvoicingCommon):
             ("company_id", "=", self.company.id)]))
         self.assertBalances(input=0, output=0)
 
-    def test_consumable_and_disabled(self):
+    def test_consumable(self):
         self._purchase(self._product(is_storable=False), 10, 10)
-        self.company.custom_stock_valuation_enabled = False
-        order = self._purchase(self._product(), 10, 10)
         self.assertBalances(stock=0, input=0)
-        # Received while the engine was off: the bill has nothing to clear.
-        self.company.custom_stock_valuation_enabled = True
-        self._bill(order)
-        self.assertBalances(input=0)
 
     def test_warehouse_user(self):
         user = self.env["res.users"].create({
@@ -387,3 +409,380 @@ class TestStockValuation(AccountTestInvoicingCommon):
         self.env.invalidate_all()
         order.picking_ids.with_user(user).button_validate()
         self.assertBalances(stock=100, input=-100)
+
+    # ---------------------------------------------------------- Odoo 20 behaviour
+
+    def test_past_cost_change_reaches_invoiced_goods(self):
+        """The bill changes the cost of goods that are already sold and invoiced."""
+        for method in ("average", "fifo"):
+            with self.subTest(method=method):
+                before = {n: self._balance(getattr(self, n + "_account")) for n in ("stock", "output", "input", "cogs")}
+                product = self._product(method)
+                order = self._purchase(product, 10, 10)
+                self._invoice(self._sale(product, 4))
+                self._bill(order, price=15)
+                self.assertBalances(
+                    stock=before["stock"] + 90, output=before["output"], input=before["input"],
+                    cogs=before["cogs"] + 60)
+        self.assertClosingEmpty()
+
+    def test_manual_value_goes_to_the_variance(self):
+        product = self._product()
+        order = self._purchase(product, 10, 10)
+        order.picking_ids.move_ids.value_manual = 130
+        self.assertBalances(stock=130, input=-100, cogs=-30)
+        self._bill(order)
+        self.assertBalances(stock=130, input=0, cogs=-30)
+
+    # ------------------------------------------------------------- purchase cases
+
+    def test_partial_receipts_and_bills_without_rounding_residue(self):
+        product = self._product()
+        order = self._purchase(product, 3, 33.33, receive=False)
+        for _index in range(3):
+            picking = order.picking_ids.filtered(lambda p: p.state not in ("done", "cancel"))
+            self._deliver(picking, 1)
+        self._bill(order, price=33.337)
+        self.assertBalances(input=0)
+        self.assertClosingEmpty()
+
+    def test_partial_bill(self):
+        product = self._product()
+        order = self._purchase(product, 10, 10)
+        order.action_create_invoice()
+        bill = order.invoice_ids
+        bill.invoice_date = fields.Date.today()
+        bill.invoice_line_ids.write({"quantity": 4, "price_unit": 12})
+        bill.action_post()
+        self.assertBalances(stock=108, input=-60)
+        self._bill(order, price=12)
+        self.assertBalances(stock=120, input=0)
+
+    def test_discount_credit_note_leaves_the_goods_received_account(self):
+        product = self._product()
+        bill = self._bill(self._purchase(product, 10, 10))
+        refund = self._credit_note(bill, price=1)
+        self.assertEqual(refund.amount_total, 10)
+        self.assertBalances(input=0)
+
+    def test_credit_note_before_return(self):
+        product = self._product()
+        order = self._purchase(product, 10, 10)
+        bill = self._bill(order)
+        self._credit_note(bill, quantity=4)
+        self.assertBalances(input=0)
+        self._return(order.picking_ids, 4)
+        self.assertBalances(stock=60, input=0)
+
+    def test_return_credited_at_another_price(self):
+        product = self._product()
+        order = self._purchase(product, 10, 10)
+        bill = self._bill(order)
+        self._return(order.picking_ids, 10)
+        self._credit_note(bill, price=9)
+        self.assertBalances(stock=0, input=0, cogs=10)
+
+    def test_non_deductible_tax(self):
+        tax = self.percent_tax(10, type_tax_use="purchase", invoice_repartition_line_ids=[
+            Command.create({"repartition_type": "base"}), Command.create({"repartition_type": "tax"})])
+        product = self._product()
+        order = self._purchase(product, 10, 10, tax_ids=[Command.set(tax.ids)])
+        self.assertBalances(stock=110, input=-110)
+        self._bill(order)
+        self.assertBalances(stock=110, input=0, cogs=0)
+
+    def test_two_orders_in_one_bill(self):
+        product = self._product()
+        orders = self._purchase(product, 5, 10) + self._purchase(product, 5, 20)
+        orders.action_create_invoice()
+        bill = orders.invoice_ids
+        bill.invoice_date = fields.Date.today()
+        bill.action_post()
+        self.assertBalances(stock=150, input=0, cogs=0)
+
+    # ----------------------------------------------------------------- sale cases
+
+    def test_draft_of_one_of_two_invoices(self):
+        product = self._product("fifo")
+        self._purchase(product, 5, 10)
+        self._purchase(product, 5, 20)
+        order = self._sale(product, 10, deliver=False)
+        self._deliver(order.picking_ids, 5)
+        first = self._invoice(order)
+        self._deliver(order.picking_ids.filtered(lambda p: p.state not in ("done", "cancel")), 5)
+        self._invoice(order)
+        first.button_draft()
+        self.assertBalances(output=75, cogs=75)
+        first.action_post()
+        self.assertBalances(output=0, cogs=150)
+
+    def test_full_reversal_of_invoice(self):
+        product = self._product()
+        self._purchase(product, 10, 10)
+        order = self._sale(product, 4)
+        invoice = self._invoice(order)
+        self.env["account.move.reversal"].with_context(
+            active_model="account.move", active_ids=invoice.ids,
+        ).create({"journal_id": invoice.journal_id.id}).modify_moves()
+        self.assertBalances(output=40, cogs=0)
+
+    def test_direct_invoice_and_credit_note(self):
+        product = self._product(cost=7)
+        invoice = self.env["account.move"].create({
+            "move_type": "out_invoice", "partner_id": self.partner_a.id,
+            "invoice_line_ids": [Command.create({
+                "product_id": product.id, "quantity": 2, "price_unit": 20, "tax_ids": False})]})
+        invoice.action_post()
+        self.assertBalances(output=-14, cogs=14)
+        product.standard_price = 9
+        self._credit_note(invoice)
+        self.assertBalances(output=0, cogs=0)
+
+    # -------------------------------------------------------------- manufacturing
+
+    def _workcenter_production(self, finished):
+        component = self._product(name="Component")
+        self._purchase(component, 10, 10)
+        workcenter = self.env["mrp.workcenter"].create({"name": "Assembly", "costs_hour": 60})
+        production = self._produce(finished, component, 5, workorder_ids=[Command.create({
+            "name": "Assemble", "workcenter_id": workcenter.id})])
+        production.workorder_ids.duration = 30
+        production.button_mark_done()
+        self.assertEqual(production.state, "done")
+        return production
+
+    def test_work_center_cost(self):
+        finished = self._product(name="Finished")
+        production = self._workcenter_production(finished)
+        self.assertEqual(finished.total_value, 80)
+        self.assertBalances(stock=130, wip=0, cogs=-30)
+        self.assertClosingEmpty()
+
+    def test_production_at_standard_price(self):
+        finished = self._product("standard", cost=100, name="Finished")
+        self._workcenter_production(finished)
+        self.assertBalances(stock=150, wip=0, cogs=-50)
+
+    def test_by_product(self):
+        component, finished = self._product(name="Component"), self._product(name="Finished")
+        by_product = self._product("fifo", name="By-product")
+        self._purchase(component, 10, 10)
+        production = self._produce(finished, component, 10, move_byproduct_ids=[Command.create({
+            "product_id": by_product.id, "product_uom_qty": 1, "cost_share": 25})])
+        production.move_byproduct_ids.write({"quantity": 1, "picked": True})
+        production.button_mark_done()
+        self.assertEqual((finished.total_value, by_product.total_value), (75, 25))
+        self.assertBalances(stock=100, wip=0)
+
+    def test_component_bill_after_the_production(self):
+        """Odoo does not re-evaluate the finished goods: the difference is an expense."""
+        component, finished = self._product("fifo", name="Component"), self._product("fifo", name="Finished")
+        order = self._purchase(component, 10, 10)
+        self._produce(finished, component, 10).button_mark_done()
+        self._bill(order, price=12)
+        self.assertEqual(finished.total_value, 100)
+        self.assertBalances(stock=100, wip=0, input=0, cogs=20)
+        self.assertClosingEmpty()
+
+    # --------------------------------------------------------------------- others
+
+    def test_consigned_goods_are_not_valued(self):
+        product = self._product(cost=10)
+        picking = self.env["stock.picking"].create({
+            "picking_type_id": self.warehouse.in_type_id.id, "owner_id": self.partner_a.id,
+            "location_id": self.env.ref("stock.stock_location_suppliers").id,
+            "location_dest_id": self.warehouse.lot_stock_id.id,
+            "move_ids": [Command.create({
+                "product_id": product.id, "product_uom_qty": 5,
+                "location_id": self.env.ref("stock.stock_location_suppliers").id,
+                "location_dest_id": self.warehouse.lot_stock_id.id})],
+        })
+        picking.action_confirm()
+        picking.button_validate()
+        self.assertEqual(picking.state, "done")
+        self.assertBalances(stock=0, input=0)
+
+    def test_internal_transfer_posts_nothing(self):
+        product = self._product()
+        self._purchase(product, 10, 10)
+        shelf = self.env["stock.location"].create({
+            "name": "Shelf", "location_id": self.warehouse.lot_stock_id.id})
+        move = self.env["stock.move"].create({
+            "product_id": product.id, "product_uom_qty": 5, "quantity": 5, "picked": True,
+            "location_id": self.warehouse.lot_stock_id.id, "location_dest_id": shelf.id})
+        move._action_done()
+        self.assertEqual(move.state, "done")
+        self.assertFalse(move.valuation_move_id)
+
+    def test_locked_period(self):
+        """A change of cost in a locked period is posted today."""
+        product = self._product()
+        order = self._purchase(product, 10, 10)
+        entry = order.picking_ids.move_ids.valuation_move_id
+        self.assertEqual(
+            self.company._csv_get_open_date(entry.date), entry.date)
+        self.company.fiscalyear_lock_date = fields.Date.subtract(fields.Date.today(), days=5)
+        self.assertEqual(
+            self.company._csv_get_open_date(fields.Date.subtract(fields.Date.today(), days=10)),
+            fields.Date.today())
+
+    def test_account_of_parent_category(self):
+        account = self.input_account.copy({"name": "Parent input", "code": "PARINP"})
+        parent = self.env["product.category"].create({
+            "name": "Parent", "property_stock_input_account_id": account.id})
+        self.categories["average"].parent_id = parent
+        self._purchase(self._product(), 10, 10)
+        self.assertEqual(self._balance(account), -100)
+
+    def test_lot_valuation(self):
+        product = self._product(tracking="lot", lot_valuated=True)
+        lots = self.env["stock.lot"].create([{"name": n, "product_id": product.id} for n in ("A", "B")])
+        for lot, price in zip(lots, (10, 20), strict=True):
+            order = self._purchase(product, 5, price, receive=False)
+            order.picking_ids.move_ids.move_line_ids.lot_id = lot
+            order.picking_ids.move_ids.picked = True
+            order.picking_ids.button_validate()
+        self.assertBalances(stock=150)
+        order = self._sale(product, 5, deliver=False)
+        order.picking_ids.move_ids.move_line_ids.lot_id = lots[1]
+        order.picking_ids.move_ids.picked = True
+        order.picking_ids.button_validate()
+        self._invoice(order)
+        self.assertBalances(stock=50, output=0, cogs=100)
+        self.assertClosingEmpty()
+
+    def test_subcontracting(self):
+        if "mrp_subcontracting_purchase" not in self.env.registry._init_modules:
+            self.skipTest("mrp_subcontracting_purchase is not installed")
+        component, finished = self._product(name="Component"), self._product(name="Finished")
+        self._purchase(component, 10, 10)
+        self.env["mrp.bom"].create({
+            "product_tmpl_id": finished.product_tmpl_id.id, "type": "subcontract",
+            "subcontractor_ids": [Command.set(self.partner_a.ids)],
+            "bom_line_ids": [Command.create({"product_id": component.id, "product_qty": 2})],
+        })
+        self.env["stock.quant"]._update_available_quantity(
+            component, self.partner_a.with_company(self.company).property_stock_subcontractor, 10)
+        order = self._purchase(finished, 3, 25)
+        self.assertEqual(finished.total_value, 135)
+        self.assertBalances(input=-175, wip=0)
+        self._bill(order)
+        self.assertBalances(input=-100, wip=0)
+
+    def test_point_of_sale_cost(self):
+        if "pos_stock" not in self.env.registry._init_modules:
+            self.skipTest("pos_stock is not installed")
+        product = self._product()
+        self._purchase(product, 10, 10)
+        self.env.user.group_ids += self.env.ref("point_of_sale.group_pos_manager")
+        config = self.env["pos.config"].create({"name": "Shop"})
+        config.open_ui()
+        customers = self.env.ref("stock.stock_location_customers")
+        picking = self.env["stock.picking"].create({
+            "picking_type_id": self.warehouse.out_type_id.id, "pos_session_id": config.current_session_id.id,
+            "location_id": self.warehouse.lot_stock_id.id, "location_dest_id": customers.id,
+            "move_ids": [Command.create({
+                "product_id": product.id, "product_uom_qty": 3, "location_id": self.warehouse.lot_stock_id.id,
+                "location_dest_id": customers.id})],
+        })
+        picking.action_confirm()
+        picking.move_ids.write({"quantity": 3, "picked": True})
+        picking.move_ids._action_done()
+        self.assertBalances(stock=70, output=0, cogs=30)
+
+    def test_dropship_return(self):
+        if "stock_dropshipping" not in self.env.registry._init_modules:
+            self.skipTest("stock_dropshipping is not installed")
+        product = self._product(route_ids=[Command.set(
+            self.env.ref("stock_dropshipping.route_drop_shipping").ids)], seller_ids=[Command.create({
+                "partner_id": self.partner_a.id, "price": 30})])
+        sale = self._sale(product, 2, deliver=False)
+        purchase = sale._get_purchase_orders()
+        purchase.button_confirm()
+        purchase.picking_ids.button_validate()
+        self._invoice(sale)
+        bill = self._bill(purchase)
+        self._return(purchase.picking_ids, 2)
+        self._invoice(sale)
+        self._credit_note(bill)
+        self.assertBalances(stock=0, output=0, input=0, cogs=0)
+
+    def test_purchase_of_a_kit(self):
+        if "purchase_mrp" not in self.env.registry._init_modules:
+            self.skipTest("purchase_mrp is not installed")
+        component = self._product()
+        kit = self._product(name="Kit")
+        self.env["mrp.bom"].create({
+            "product_tmpl_id": kit.product_tmpl_id.id, "type": "phantom",
+            "bom_line_ids": [Command.create({"product_id": component.id, "product_qty": 2})],
+        })
+        order = self._purchase(kit, 3, 20)
+        self.assertBalances(stock=60, input=-60)
+        self._bill(order, price=22)
+        self.assertBalances(stock=66, input=0, cogs=0)
+
+    def test_customer_return_not_refunded(self):
+        """The goods come back for free: their cost is no longer an expense."""
+        for invoice_first in (True, False):
+            with self.subTest(invoice_first=invoice_first):
+                product = self._product()
+                self._purchase(product, 10, 10)
+                order = self._sale(product, 4)
+                if invoice_first:
+                    self._invoice(order)
+                returned = self._create_return(order.picking_ids)
+                returned.move_ids.write({"product_uom_qty": 1, "to_refund": False})
+                returned.action_confirm()
+                returned.move_ids.write({"quantity": 1, "picked": True})
+                returned.with_context(skip_backorder=True).button_validate()
+                if not invoice_first:
+                    self._invoice(order)
+                self.assertBalances(output=0)
+                self.assertEqual(sum(order.order_line.invoice_lines.mapped("valuation_amount")), 30)
+
+    def test_unit_cost_with_many_decimals(self):
+        """The difference between two amounts is a rounded one, and never leaves a cent."""
+        product = self._product()
+        self._bill(self._purchase(product, 7, 1.43))
+        self._bill(self._purchase(product, 3, 2.22))
+        orders = [self._sale(product, 1) for _index in range(4)]
+        for order in orders:
+            self._return(order.picking_ids, 1)
+        self.assertBalances(output=0)
+        for order in orders:
+            self.assertFalse(order.order_line.invoice_lines)
+
+    def test_sale_before_purchase(self):
+        """Odoo does not re-evaluate the goods sold before their receipt: as with the standard
+        valuation, the closing entry posts the difference."""
+        for method, difference in (("average", 40), ("fifo", 40)):
+            with self.subTest(method=method):
+                product = self._product(method)
+                order = self._sale(product, 4, deliver=False)
+                order.picking_ids.move_ids.write({"quantity": 4, "picked": True})
+                order.picking_ids.button_validate()
+                self._invoice(order)
+                self._bill(self._purchase(product, 10, 10))
+                self.assertBalances(output=0, input=0)
+                self.env.flush_all()
+                entries = self.env["account.move.line"].search([
+                    ("account_id", "=", self.stock_account.id), ("product_id", "=", product.id)])
+                self.assertEqual(sum(entries.mapped("balance")) - product.total_value, difference)
+        self.company.action_close_stock_valuation(auto_post=True)
+        self.assertClosingEmpty()
+
+    def test_repair_parts(self):
+        if "repair" not in self.env.registry._init_modules:
+            self.skipTest("repair is not installed")
+        part = self._product()
+        self._purchase(part, 10, 10)
+        repair = self.env["repair.order"].create({
+            "product_id": self._product(name="Laptop", is_storable=False).id,
+            "partner_id": self.partner_a.id,
+            "move_ids": [Command.create({
+                "product_id": part.id, "product_uom_qty": 2, "repair_line_type": "add"})],
+        })
+        repair.action_validate()
+        repair.move_ids.write({"quantity": 2, "picked": True})
+        repair.action_repair_done()
+        self.assertBalances(stock=80, wip=0, cogs=20)
