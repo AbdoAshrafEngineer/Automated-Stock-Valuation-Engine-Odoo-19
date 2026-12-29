@@ -2,7 +2,7 @@ from odoo import models
 
 
 class AccountChartTemplate(models.AbstractModel):
-    _inherit = "account.chart.template"
+    _inherit = 'account.chart.template'
 
     def _post_load_data(self, template_code, company, template_data):
         # Loading a chart deletes the accounts created before it: (re)create ours.

@@ -3,25 +3,47 @@
     <record id="product_category_form_view_inherit_stock_valuation" model="ir.ui.view">
         <field name="name">product.category.form.inherit.custom.stock.valuation</field>
         <field name="model">product.category</field>
-        <field name="inherit_id" ref="stock_account.view_category_property_form_stock"/>
+        <field name="inherit_id" ref="account.view_category_property_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//field[@name='property_valuation']/.." position="after">
-                <group string="Automated Stock Valuation" name="custom_stock_valuation"
-                       groups="account.group_account_manager,account.group_account_readonly"
-                       invisible="not custom_stock_valuation_enabled or property_valuation == 'real_time'">
-                    <field name="custom_stock_valuation_enabled" invisible="1"/>
-                    <!-- Standard fields: Odoo already shows them to the users with the
-                         full accounting features, but not to the Invoicing administrators. -->
-                    <field name="property_stock_valuation_account_id" string="Stock Valuation" placeholder="Company default"
-                           groups="!account.group_account_readonly"/>
-                    <field name="property_account_expense_categ_id" string="Cost of Goods Sold" placeholder="Company default"
-                           groups="!account.group_account_readonly"/>
-                    <field name="property_stock_input_account_id" placeholder="Company default"/>
-                    <field name="property_stock_output_account_id" placeholder="Company default"/>
-                    <field name="property_production_account_id" placeholder="Company default"/>
-                    <field name="property_inventory_loss_account_id" placeholder="Company default"/>
-                </group>
-            </xpath>
+            <page name="accounting" position="after">
+                <page string="Stock Valuation" name="custom_stock_valuation"
+                      groups="account.group_account_manager,account.group_account_readonly">
+                    <p class="text-muted" invisible="property_valuation != 'periodic'">
+                        Periodic (at closing): the inventory closing entry posts the value of the stock. The transfers and the invoices do not.
+                    </p>
+                    <p class="text-muted" invisible="property_valuation != 'real_time'">
+                        Perpetual (at invoicing): the vendor bills and the customer invoices post the value of the stock.
+                    </p>
+                    <p class="text-muted" invisible="property_valuation != 'stock_move'">
+                        Perpetual (at stock move): each receipt, delivery, production, count and scrap posts its own entry. The interim accounts hold what is received but not billed, and delivered but not invoiced.
+                    </p>
+                    <group>
+                        <!-- Standard fields: Odoo already shows them on the Accounting page, but
+                             that page is hidden from the Invoicing administrators. -->
+                        <group string="Inventory Valuation" name="custom_stock_valuation_method"
+                               groups="!account.group_account_readonly">
+                            <field name="property_valuation" widget="radio" required="True"/>
+                            <field name="property_cost_method" required="True"/>
+                            <field name="property_stock_valuation_account_id" string="Stock Valuation"
+                                   placeholder="Company default"/>
+                            <field name="property_account_expense_categ_id" string="Cost of Goods Sold"
+                                   placeholder="Company default"/>
+                        </group>
+                        <group string="Interim Accounts" name="custom_stock_valuation_accounts"
+                               invisible="property_valuation != 'stock_move'">
+                            <field name="property_stock_input_account_id" placeholder="Company default"
+                                   domain="[('account_type', '=', 'liability_current')]"/>
+                            <field name="property_stock_output_account_id" placeholder="Company default"
+                                   domain="[('account_type', '=', 'asset_current')]"/>
+                            <field name="property_production_account_id" placeholder="Company default"
+                                   domain="[('account_type', '=', 'asset_current')]"/>
+                            <field name="property_inventory_loss_account_id" placeholder="Company default"
+                                   domain="[('account_type', 'in', ('expense', 'expense_direct_cost'))]"/>
+                            <field name="property_price_difference_account_id" placeholder="Cost of Goods Sold"/>
+                        </group>
+                    </group>
+                </page>
+            </page>
         </field>
     </record>
 </odoo>
