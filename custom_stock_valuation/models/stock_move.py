@@ -110,7 +110,12 @@ class StockMove(models.Model):
         self.ensure_one()
         if self.origin_returned_move_id:
             return self.origin_returned_move_id.is_valuation_tracked
-        if self.production_id and self.product_id == self.production_id.product_id:
+        if (
+            self.production_id
+            and self.product_id == self.production_id.product_id
+            # With an account on the production location, each method takes its own products out.
+            and not self.location_id.valuation_account_id
+        ):
             entries = self.production_id.move_raw_ids.filtered('is_valuation_tracked').valuation_move_id
             return bool(entries) and entries.line_ids.account_id >= (
                 self.product_id.product_tmpl_id._csv_get_account('production', self.company_id))

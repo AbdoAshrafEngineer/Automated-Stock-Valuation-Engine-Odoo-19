@@ -9,7 +9,7 @@ but not billed and goods delivered but not invoiced.
 | Perpetual (at invoicing) | Odoo, with the vendor bill and the customer invoice |
 | **Perpetual (at stock move)** | **This module, with the receipt, delivery, production, count or scrap** |
 
-Demo: https://www.youtube.com/watch?v=XohD6VEksXQ
+Demo: https://www.youtube.com/watch?v=N3dWU1puGzQ
 
 ## Entries
 

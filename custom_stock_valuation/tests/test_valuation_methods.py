@@ -159,6 +159,20 @@ class TestValuationMethods(StockValuationCommon):
                     self._close()
                     self.assertBalances(wip=0)
 
+    def test_goods_of_another_method_with_location_account(self):
+        """With an account on the production location, Odoo posts its own finished goods: the engine
+        must not post them a second time."""
+        location = self._method_product("stock_move").with_company(self.company).property_stock_production
+        location.valuation_account_id = self.wip_account
+        for finished_method in METHODS:
+            component = self._method_product("stock_move")
+            self._bill(self._purchase(component, 10, 10))
+            finished = self._method_product(finished_method)
+            production = self._produce(finished, component, 10)
+            production.button_mark_done()
+            self.assertEqual(
+                production.move_finished_ids.is_valuation_tracked, finished_method == "stock_move")
+
     # ------------------------------------------------------------ change of method
 
     def test_change_of_method_during_the_orders(self):

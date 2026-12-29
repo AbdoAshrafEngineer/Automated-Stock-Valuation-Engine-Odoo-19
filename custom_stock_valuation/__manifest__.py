@@ -1,6 +1,6 @@
 {
     "name": "Automated Stock Valuation Engine",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.0.1",
     "summary": "Journal entries at every stock move: GR/IR, COGS, WIP, inventory loss and landed costs",
     "description": """
 Automated Stock Valuation Engine
